@@ -16,3 +16,11 @@ body{font-size:16px}.subtitle{max-width:850px}.intro{padding-bottom:0}.eyebrow{l
 .toolcatalog{margin:28px 0 34px;padding:26px;background:#f5f7fb;border:1px solid #dce3ec;border-radius:14px}.toolcatalog h2{margin:0 0 8px}.toolcatalog>p{color:var(--muted);margin:0 0 22px}.toolcatalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.catalog-tool{font:inherit;display:flex;align-items:center;flex-direction:column;gap:10px;padding:20px 10px;border:1px solid #dce3ec;border-radius:10px;background:white;color:#172638;cursor:pointer}.catalog-tool img{width:36px;height:36px;object-fit:contain}.catalog-tool span{font-size:11px;color:#60748b}.catalog-tool:hover,.catalog-tool:focus-visible{border-color:#245e9b;box-shadow:0 3px 12px #245e9b20;outline:2px solid transparent}.catalog-detail-logo img{width:54px;height:54px;object-fit:contain}.catalog-weeklinks{display:flex;flex-direction:column;align-items:flex-start;gap:10px}.catalog-weeklinks .btn{white-space:normal;text-align:left}@media(max-width:600px){.toolcatalog{padding:18px}.toolcatalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.catalog-tool{font-size:12px;padding:16px 6px}}@media print{.toolcatalog{display:none}}
 
 .school-readiness{margin:20px 0;padding:18px 22px;border:1px solid #dce3ec;border-radius:10px;background:#fff}.school-readiness summary{cursor:pointer;font-weight:700}.school-readiness p{line-height:1.8;color:var(--muted)}
+
+/* Lesson recordings: YouTube red, distinct from blue slide links. */
+.week-slides-link.week-recording-link{border-color:#991b1b;background:linear-gradient(120deg,#991b1b,#c62828);box-shadow:0 6px 18px #991b1b2b}
+.week-recording-link .slides-icon{color:#fff;background:#ffffff24}
+.week-recording-link span,.week-recording-link small{color:#ffe4e6}
+.week-recording-link .slides-arrow{background:#fff;color:#991b1b}
+.week-recording-link:hover{box-shadow:0 10px 24px #991b1b42}
+.week-recording-link:focus-visible{outline-color:#991b1b}
