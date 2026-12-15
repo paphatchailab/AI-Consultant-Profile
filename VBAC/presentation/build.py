@@ -10,7 +10,7 @@ if not base.exists():
     base.write_text(re.search(r'<style>([\s\S]*?)</style>',original).group(1),encoding='utf-8')
 certs=json.loads((SRC/'certificates.json').read_text(encoding='utf-8'))
 shorts=['พื้นฐาน AI', 'Generative AI', 'AI ช่วยงานประจำวัน', 'AI ในที่ทำงาน', 'AI ทำคอนเทนต์']
-summaries=['พื้นฐานแนวคิด AI ใช้ประกอบการทดลองแยกภาพในสัปดาห์ 2', 'พื้นฐาน Generative AI, LLM, การสั่งงาน และแนวคิด agent เชื่อมกับการเขียนโจทย์ในสัปดาห์ 3', 'การใช้ AI ช่วยงานประจำวัน เชื่อมกับการอ่านและสรุปเอกสารในสัปดาห์ 12', 'AI คืออะไร การทำงานกับ AI และข้อจำกัด เรียนให้ผ่านก่อนเริ่มงานการตลาด ตรวจหลักฐานสัปดาห์ 6 เชื่อมกับการใช้ AI ในงานสำนักงาน', 'การวางคอนเทนต์ บุคลิกแบรนด์ และเครื่องมือ AI เชื่อมกับภาพ เสียง และคลิปในสัปดาห์ 13 และ 14']
+summaries=['พื้นฐานแนวคิด AI ใช้ประกอบการทดลองแยกภาพในสัปดาห์ 2', 'พื้นฐาน Generative AI, LLM, การสั่งงาน และแนวคิด agent เชื่อมกับการเขียนโจทย์ในสัปดาห์ 3', 'การใช้ AI ช่วยงานประจำวัน เชื่อมกับการอ่านและสรุปเอกสารในสัปดาห์ 12', 'AI คืออะไร การทำงานกับ AI และข้อจำกัด เรียนให้ผ่านก่อนเริ่มงานการตลาด ตรวจหลักฐานสัปดาห์ 7 เชื่อมกับการใช้ AI ในงานสำนักงาน', 'การวางคอนเทนต์ บุคลิกแบรนด์ และเครื่องมือ AI เชื่อมกับภาพ เสียง และคลิปในสัปดาห์ 13 และ 14']
 images={1:'cert-microsoft-ai-concepts.png',4:'cert-samsung-workplace.jpg',5:'cert-samsung-marketing.jpg'}
 evidence=['หลักฐานจบโมดูลในบัญชีตนเอง และบันทึกสิ่งที่พบจากการทดสอบภาพ', 'หลักฐานจบโมดูล และการวิเคราะห์องค์ประกอบ ความสามารถ และข้อจำกัดของระบบ AI', 'หลักฐานจบโมดูล พร้อมคำตอบจากเอกสารที่ตรวจแหล่งที่มาแล้ว', 'ใบประกาศที่ได้รับจริง พร้อมบันทึกข้อจำกัดและสิ่งที่ต้องตรวจ ก่อนเริ่มงานการตลาดสัปดาห์ 13', 'ใบประกาศที่ได้รับจริง พร้อมบทและสื่อที่ผู้เรียนตรวจแก้เอง']
 for c in certs:
@@ -46,4 +46,4 @@ sources+='\n'.join('- '+c['title']+': '+c['imageSource'] for c in certs if c['im
 export=data+'\nconsole.log(JSON.stringify({categories,tools,weeks}));'
 course=json.loads(subprocess.check_output(['node'],input=export,encoding='utf-8'))
 (SRC/'course.json').write_text(json.dumps(course,ensure_ascii=False,indent=2),encoding='utf-8')
-print('Built standalone presentation:',output.name,len(html.encode('utf-8')),'bytes; 16 weeks, 9 subjects, 5 evidence paths, 3 certificate images')
+print('Built standalone presentation:',output.name,len(html.encode('utf-8')),'bytes; 16 weeks, 8 subjects, 5 evidence paths, 3 certificate images')

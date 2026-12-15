@@ -16,9 +16,10 @@ body{background:#fff;color:#141414}
 .hero-discipline>span{font-weight:400}
 .profile-hero h1{font-size:clamp(25px,2.7vw,38px);line-height:1.48;letter-spacing:-1px;font-weight:600}
 .profile-hero h1 em{color:#111;font-size:1em;margin-top:0;font-weight:600}
-.profile-hero .hero-promise{color:#626262;font-size:16px;line-height:1.85;margin-top:22px}
-.hero-promise strong{color:#242424}
-.profile-hero .consultation-note{color:#777;border-color:#b6b6b6;font-size:11px;max-width:450px;margin-top:18px}
+.profile-hero .hero-promise{color:#626262;font-size:16px;line-height:1.85;margin-top:22px;max-width:33em;text-wrap:pretty}
+.hero-promise a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.consultation-note strong{white-space:nowrap;color:var(--ink)}
+.profile-hero .consultation-note{color:#565656;border-color:#b6b6b6;font-size:14px;max-width:470px;margin-top:18px}
 .profile-hero .primary{color:#fff;background:#151515;border-radius:0;min-height:50px;padding:12px 20px}
 .profile-hero .primary:hover{background:#3b3b3b}
 .profile-hero .icon-cutout{stroke:#151515}
@@ -71,6 +72,31 @@ body{background:#fff;color:#141414}
 .product:hover{box-shadow:0 12px 25px #0000000c}
 .tinted{background:#f4f4f3}
 .tl-period{background:#eee;color:#666}.timeline-dot{background:#444}
+.consultant-bio .text-link,.teaching-feature .text-link{display:inline-block;margin-top:18px;color:var(--ink);font-weight:600;border-color:currentColor}
+.teaching-feature{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;border-top:1px solid var(--line);padding-block:40px}
+.classroom-gallery{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:0;min-width:0}
+.classroom-gallery a{display:block;cursor:zoom-in;min-width:0}
+.classroom-gallery a:first-child{grid-row:span 2}
+.classroom-gallery img{display:block;width:100%;height:100%;object-fit:cover}
+.classroom-gallery figcaption{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:13px}
+.classroom-gallery figcaption span{color:var(--muted);font-size:12px}
+.classroom-viewer .viewer-scroll{background:#181919;padding:0}
+.classroom-viewer .viewer-scroll img{min-width:0;height:100%;object-fit:contain;background:transparent}
+@media(max-aspect-ratio:4/5){
+ .certificate-viewer.classroom-viewer{height:fit-content}
+ .classroom-viewer .viewer-scroll{flex:0 1 auto}
+ .classroom-viewer .viewer-scroll img{height:auto}
+}
+@media(max-width:600px){
+ .classroom-gallery{grid-template-columns:1fr 1fr}
+ .classroom-gallery a:first-child{grid-area:1/1/2/-1}
+ .classroom-gallery img{height:auto}
+}
+.teaching-feature h3{font-size:clamp(23px,2.1vw,32px)}
+.teaching-feature .eyebrow{letter-spacing:1px;font-size:12px;margin-bottom:8px}
+.teaching-feature .college{font-weight:600;text-wrap:balance;margin:4px 0 18px}
+.teaching-feature p:not(.college,.eyebrow){font-size:15px;color:#505050;margin-top:12px;text-wrap:pretty}
+@media(max-width:900px){.teaching-feature{grid-template-columns:1fr;padding-block:26px}}
 .speaking-video{background:#181919;border-radius:0}
 .speaking-video-copy .eyebrow{color:#ccc}.speaking-video-copy>p:not(.eyebrow){color:#bbb}
 .speaking-half figcaption>.eyebrow{color:#777}
@@ -93,7 +119,7 @@ body{background:#fff;color:#141414}
  .hero-discipline{font-size:clamp(30px,8.5vw,56px);letter-spacing:-1.7px;margin-bottom:22px}
  .profile-hero h1{font-size:clamp(25px,6.4vw,34px)}
  .profile-hero .hero-promise{font-size:15px;margin-top:19px}
- .profile-hero .consultation-note{font-size:11px}
+ .profile-hero .consultation-note{font-size:13px}
  .profile-photo{min-height:370px;max-width:none;width:100%;margin:0}
  .profile-photo img{height:100%;width:100%;object-position:center 24%}
  .profile-photo>span{left:22px;bottom:91px;font-size:8px}
