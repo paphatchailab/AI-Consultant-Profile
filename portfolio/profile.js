@@ -31,15 +31,25 @@
 
   const links = all('nav a');
   const chapters = all('.chapter');
-  const names = ['PROGRAMMER','AI EXPERT','EXECUTIVE'];
-  const labels = ['ปพัฒน์ชัยนั่งเขียนโปรแกรมที่โต๊ะคอมพิวเตอร์','ปพัฒน์ชัยยืนนำทีมพัฒนา AI','ปพัฒน์ชัยในชุดสูทยืนถือแท็บเล็ตในห้องประชุมของ EOSLabs มีวิวอาคารสำนักงานด้านหลัง'];
+  const names = ['FREELANCE','PROGRAMMER','AI EXPERT','EXECUTIVE'];
+  const stills = ['scene-student','scene-0','scene-1','scene-2'];
+  const labels = ['ปพัฒน์ชัยในชุดนักเรียนยืนสะพายกระเป๋านักเรียน','ปพัฒน์ชัยนั่งเขียนโปรแกรมที่โต๊ะคอมพิวเตอร์','ปพัฒน์ชัยยืนนำทีมพัฒนา AI','ปพัฒน์ชัยในชุดสูทยืนถือแท็บเล็ตในห้องประชุมของ EOSLabs มีวิวอาคารสำนักงานด้านหลัง'];
   const theater = $('.theater');
-  let manualAt=null, pending=false;
+  let manualAt=null, pending=false, autoTimer=null;
+  // Before the Freelance chapter is reached, the model cycles through every stage on its own.
+  function autoplay(on){
+    on=on&&!root.classList.contains('motion-off');
+    if(on===!!autoTimer)return;
+    if(on){
+      if(theater.dataset.index===undefined)select(0);
+      autoTimer=setInterval(()=>select((+theater.dataset.index+1)%names.length),5000);
+    }else{clearInterval(autoTimer);autoTimer=null}
+  }
   function select(progress){
     const index=Math.round(progress);
     if(+theater.dataset.index!==index){
       theater.dataset.index=index;
-      $('.fallback img').src='portfolio/scene-'+index+'.png';
+      $('.fallback img').src='portfolio/'+stills[index]+'.png';
       $('.scene-controls .mono').textContent=names[index];
       $('#scene').setAttribute('aria-label',labels[index]);
     }
@@ -50,7 +60,8 @@
   }
   function browse(direction){
     manualAt=scrollY;
-    select((Number(theater.dataset.index)+direction+3)%3);
+    if(autoTimer){autoplay(false);autoplay(true)}
+    select((Number(theater.dataset.index)+direction+names.length)%names.length);
   }
   $('.next').onclick=()=>browse(1);
   $('.prev').onclick=()=>browse(-1);
@@ -71,12 +82,16 @@
     const top=stacked?theater.parentElement.offsetHeight+100:height*.195;
     const duration=Math.max(140,height*.94-top);
     const transition=chapter=>Math.min(1,Math.max(0,(height*.94-chapter.getBoundingClientRect().top)/duration));
-    select(transition(chapters[1])+transition(chapters[2]));
+    const intro=transition(chapters[0])<.5;
+    autoplay(intro);
+    if(intro&&autoTimer)return;
+    select(transition(chapters[1])+transition(chapters[2])+transition(chapters[3]));
   }
   document.fonts.ready.then(requestUpdate);
   function requestUpdate(){if(!pending){pending=true;requestAnimationFrame(update)}}
   addEventListener('scroll',requestUpdate,{passive:true});
   addEventListener('resize',requestUpdate);
+  addEventListener('motionchange',()=>{autoplay(false);requestUpdate()});
   update();
 
   const credits=$('#credits'), viewer=$('#viewer');

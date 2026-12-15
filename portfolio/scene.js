@@ -120,7 +120,7 @@
     g.computeVertexNormals();mesh(parent,g,c);
   }
   function portrait(parent,skin,hair,style){
-    const head=group(parent),main=style===0;
+    const head=group(parent),main=style===0,specs=group(head);
     sculpt(head,skin,[[-.595,0,0,.115],[-.573,.17,.19,.11],[-.51,.305,.315,.085],
       [-.406,.425,.409,.049],[-.265,.51,.458,.029],[-.12,.551,.48,.01],[.09,.555,.488],
       [.26,.539,.48],[.426,.47,.42],[.55,.32,.32],[.62,0,0]]);
@@ -135,12 +135,12 @@
       tube(eye,hair,.011,[[-.092,.008,.002],[-.045,.055,.02],[.028,.063,.02],[.096,.014,.003]]);
       tube(head,hair,.022,[[s*.095,.076,.487],[s*.185,.109,.468],[s*.27,.11,.428],[s*.347,.086,.386]]);
       if(main||style===4){
-        const rim=group(head,s*.224,-.065,.511);rim.rotation.y=s*.22;
+        const rim=group(specs,s*.224,-.065,.511);rim.rotation.y=s*.22;
         tube(rim,silver,.014,[[-.17,.085,.002],[-.118,.125,0],[.14,.125,0],[.19,.085,0],[.173,-.092,0],[.128,-.128,0],[-.11,-.128,0],[-.168,-.085,0]],true);
-        tube(head,silver,.012,[[s*.407,.001,.474],[s*.52,.024,.235],[s*.56,.015,-.025]]);
+        tube(specs,silver,.012,[[s*.407,.001,.474],[s*.52,.024,.235],[s*.56,.015,-.025]]);
       }
     }
-    if(main||style===4)tube(head,silver,.014,[[-.067,-.022,.55],[0,-.005,.565],[.067,-.022,.55]]);
+    if(main||style===4)tube(specs,silver,.014,[[-.067,-.022,.55],[0,-.005,.565],[.067,-.022,.55]]);
     oval(head,skin,0,-.178,.48,.072,.084,.067);
     tube(head,0x8f443a,.013,[[-.125,-.323,.448],[-.055,-.345,.46],[.047,-.346,.46],[.13,-.309,.45]]);
     const crown=sculpt(head,hair,[[.003,0,0,-.09],[.053,.502,.386,-.094],[.208,.571,.485,-.053],
@@ -164,43 +164,80 @@
         oval(head,0xf8bd51,s*.548,-.22,.119,.038,.045,.035);
       }
     }
-    return {head,eyes};
+    return {head,eyes,specs};
   }
   const torsoRings=[[-.12,0,0],[-.105,.37,.24],[-.04,.418,.27],[.12,.412,.258],[.44,.398,.249],[.73,.452,.266],[.85,.446,.242],[.95,.355,.2],[.984,.205,.173],[.98,0,0]];
   function person(parent,style,skin,hair,top,pants){
     const main=style===0,root=group(parent),body=group(root),arms=[],legs=[];
     const fabric=new T.MeshStandardMaterial({color:top,roughness:.73});
+    // The main actor's sleeves, trousers and collar change to a Thai student uniform.
+    const sleeve=main?new T.MeshStandardMaterial({color:top,roughness:.73}):fabric;
+    const trousers=main?new T.MeshStandardMaterial({color:pants,roughness:.58}):pants;
+    const skinColor=new T.Color(skin),shirt=new T.Color(0xf6f8fc),slacks=new T.Color(0x16181f);
     sculpt(body,fabric,torsoRings);
     oval(body,skin,0,1.015,0,.173,.25,.157);
-    const {head,eyes}=portrait(body,skin,hair,style);
+    const {head,eyes,specs}=portrait(body,skin,hair,style);
     head.position.set(0,1.63,.035);
     const jacket=group(body);
     sculpt(jacket,white,[[.13,.001,.001,.273],[.53,.096,.039,.248],[.86,.201,.072,.194],[.971,.179,.078,.137],[.99,0,0,.153]]);
-    const trim=mesh(body,new T.TorusGeometry(.203,.03,10,36),main?0x1a3398:white,0,.971,0);
+    const trim=mesh(body,new T.TorusGeometry(.203,.03,10,36),main?new T.MeshStandardMaterial({color:0x1a3398,roughness:.58}):white,0,.971,0);
     trim.rotation.x=PI/2;trim.scale.y=.85;
     for(const s of [-1,1]){
       const lapel=block(jacket,0x2a3c57,s*.167,.614,.243,.142,.749,.053,.014);
       lapel.rotation.z=-s*.365;
       const collar=block(jacket,white,s*.138,.904,.238,.14,.185,.056,.018);
       collar.rotation.z=s*.55;
-      const upper=limb(body,fabric,.153),elbow=oval(body,fabric,0,0,0,.134,.133,.134);
-      const lower=limb(body,fabric,.136,.79);
+      const upper=limb(body,fabric,.153),elbow=oval(body,sleeve,0,0,0,.134,.133,.134);
+      const lower=limb(body,sleeve,.136,.79);
       const hand=group(body);
       oval(hand,skin,0,0,.067,.119,.092,.145);
       oval(hand,skin,-s*.09,.03,.085,.055,.054,.08);
       if(main){
         for(let i=-1;i<=1;i++)oval(hand,skin,i*.057,-.018,.173,.043,.062,.07);
       }
-      const thigh=limb(root,pants,.196,.86),calf=limb(root,pants,.165,.81);
-      const knee=oval(root,pants,0,0,0,.167,.17,.168);
+      const thigh=limb(root,trousers,.196,.86),calf=limb(root,trousers,.165,.81);
+      const knee=oval(root,trousers,0,0,0,.167,.17,.168);
       const shoe=group(root);
       block(shoe,main?0xeef2ff:ink,0,.043,.065,.339,.085,.569,.04);
       block(shoe,main?navy:white,0,.13,.06,.328,.176,.541,.08);
-      block(shoe,pants,0,.2,-.04,.286,.145,.294,.05);
+      block(shoe,trousers,0,.2,-.04,.286,.145,.294,.05);
       const contact=shadow(root,0,0,.77,.95);
       legs.push({s,thigh,calf,knee,shoe,contact});
       arms.push({s,upper,elbow,lower,hand});
     }
+    // Student kit: collared shirt, button placket, pocket emblem and a cross-body school bag.
+    const kit=group(body);
+    const shirtMat=new T.MeshStandardMaterial({color:0xf6f8fc,roughness:.7});
+    for(const s of [-1,1]){
+      const flap=group(kit,s*.1,.895,.235);
+      flap.rotation.set(-.32,s*.18,s*.62);
+      block(flap,shirtMat,0,0,0,.2,.12,.03,.012);
+      block(flap,0xd9dfea,0,-.058,-.004,.2,.012,.03,.005);
+    }
+    block(kit,0xe1e6ef,0,.6,.262,.035,.66,.012,.006);
+    for(let i=0;i<4;i++)oval(kit,0xffffff,0,.86-i*.16,.27,.017,.017,.008);
+    const crest=group(kit,.205,.66,.236);
+    crest.rotation.y=.28;
+    block(crest,0xe9edf5,0,0,0,.16,.17,.012,.006);
+    block(crest,blue,0,.035,.008,.07,.07,.008,.02);
+    block(crest,0x2d3f8f,0,-.045,.008,.11,.018,.006,.004);
+    // Classic Thai school satchel: black leather box, front flap, twin buckles, emblem and top handle.
+    const leather=0x1b1d24,flapColor=0x23262f,gold=0xd2a94e;
+    tube(kit,leather,.028,[[.36,.9,-.05],[.3,.93,.13],[.1,.72,.29],[-.12,.42,.34],[-.21,.22,.37]]);
+    tube(kit,leather,.028,[[.36,.9,-.05],[.3,.82,-.24],[0,.5,-.3],[-.4,.24,-.16],[-.55,.2,.24]]);
+    const bag=group(kit,-.29,-.02,.34);
+    bag.rotation.y=-.22;
+    bag.scale.setScalar(1.3);
+    block(bag,leather,0,0,0,.46,.34,.13,.035);
+    block(bag,flapColor,0,.045,.07,.47,.26,.022,.03);
+    for(const s of [-1,1]){
+      block(bag,leather,s*.13,.02,.085,.04,.22,.012,.006);
+      block(bag,gold,s*.13,-.07,.094,.055,.04,.01,.006);
+    }
+    oval(bag,gold,0,.08,.086,.045,.045,.008);
+    oval(bag,0x1f3a78,0,.08,.092,.03,.03,.006);
+    const handle=mesh(bag,new T.TorusGeometry(.075,.016,8,20,PI),leather,0,.17,0);
+    kit.visible=false;
     const watch=group(body);
     disc(watch,ink,0,.127,.079);
     oval(watch,silver,0,0,.117,.076,.076,.019);
@@ -216,24 +253,31 @@
     oval(tablet,silver,0,0,.05,.055,.055,.005);
     oval(tablet,ink,.314,.198,.05,.029,.029,.009);
     tablet.rotation.x=-.24;
-    function pose(rise,exec,t,look=0){
+    function pose(rise,exec,t,look=0,student=0,nod=0){
       const sitting=1-rise,lead=rise-exec;
       const typing=sitting*sin(t*11);
       const lift=main ? .009*sin(t*2) : 0;
       body.position.y=.912+.648*rise+lift;
       body.rotation.x=.068*sitting;
-      head.rotation.set(.167*sitting+.018*sin(t*1.7),-.31*sitting+.115*lead+look,.018*cos(t*1.9));
+      head.rotation.set(.167*sitting+.018*sin(t*1.7)+nod,-.31*sitting+.115*lead+look,.018*cos(t*1.9));
       eyes.scale.y=1-.93*Math.pow(Math.max(0,cos(t*1.52+1.9+style)),220);
       fabric.color.set(top);
-      if(main)fabric.color.lerp(material(0x375987).color,rise).lerp(material(0x152036).color,exec);
+      if(main){
+        fabric.color.lerp(material(0x375987).color,rise).lerp(material(0x152036).color,exec).lerp(shirt,student);
+        sleeve.color.copy(fabric.color).lerp(skinColor,student);
+        trousers.color.set(pants).lerp(slacks,student);
+        trim.material.color.set(0x1a3398).lerp(shirt,student);
+        kit.visible=student>.5;
+        specs.visible=student<.5;
+      }
       trim.visible=exec<.48;
       jacket.visible=exec>.04;
       jacket.scale.x=Math.max(.001,exec);
-      badge.visible=main&&lead>.22&&exec<.2;
+      badge.visible=main&&lead>.22&&exec<.2&&student<.5;
       badge.scale.setScalar(Math.min(1,lead*1.8));
       tablet.visible=exec>.26;
       tablet.scale.setScalar(step(exec,.26,.98));
-      watch.visible=main&&rise>.65;
+      watch.visible=main&&rise>.65&&student<.5;
       for(const {s,thigh,calf,knee,shoe,contact} of legs){
         const hip=V(s*.212,body.position.y-.014,0);
         const ankle=V(s*.275,.171,.641*sitting);
@@ -246,12 +290,13 @@
         contact.position.set(ankle.x,.01,ankle.z+.05);
       }
       for(const {s,upper,elbow,lower,hand} of arms){
-        const pitch=main&&s===1?lead:0;
+        const pitch=main&&s===1?lead*(1-student):0;
         const shoulder=V(s*.417,.802,0);
-        const wrist=V(s*(.529-.29*sitting-.146*exec+.45*pitch),
+        const carry=main&&s===-1?.15*student:0;
+        const wrist=V(s*(.529+carry-.29*sitting-.146*exec+.45*pitch),
           -.134+.592*sitting+.033*s*typing+.431*exec+.823*pitch+.05*pitch*sin(t*2.35),
           .132+.524*sitting+.378*exec+.187*pitch);
-        const joint=V(s*(.547+.117*pitch),.329+.078*pitch,.025+.192*sitting-.087*exec);
+        const joint=V(s*(.547+.5*carry+.117*pitch),.329+.078*pitch,.025+.192*sitting-.087*exec);
         elbow.position.copy(joint);link(upper,joint,shoulder);link(lower,wrist,joint);
         hand.position.copy(wrist);
         hand.rotation.set(1.18*(1-sitting-exec-pitch)-.085*typing,s*(.82*pitch-.54*exec),-.15*s);
@@ -488,15 +533,19 @@
     wake();
   }
   function compose(p,t){
-    const rise=step(p,.126,.838),exec=step(p,1.16,1.87),seated=1-rise;
-    const leave=step(p,.008,.597);
+    // Progress 0 is the student, 1 to 3 are the original three scenes.
+    const student=1-step(p,.15,.85);
+    p=Math.max(0,p-1);
+    const rise=Math.max(student,step(p,.126,.838)),exec=step(p,1.16,1.87),seated=1-rise;
+    const leave=Math.max(student,step(p,.008,.597));
     desk.position.set(-5.7*leave,0,.627*step(p,0,.201));
-    chair.position.x=.62+3.77*step(p,.234,.815);
-    office.visible=p<.83;
+    chair.position.x=.62+3.77*Math.max(student,step(p,.234,.815));
+    office.visible=p<.83&&student<.99;
     if(leave<.96)type(t+2);
     actor.root.position.set(.62*seated+.121*exec,0,-.398*seated+.363*rise+.476*exec);
     actor.root.rotation.y=-.235*seated+.083*(rise-exec)-.14*exec;
-    actor.pose(rise,exec,t,x*.27);
+    // As a student the head follows the pointer more closely.
+    actor.pose(rise,exec,t,x*(.27+.75*student),student,y*.45*student);
     team.visible=p>.38&&p<1.685;
     if(team.visible)staff.forEach(({root,head,eyes,x:pos,z},i)=>{
       const delay=i*.047,enter=step(p,.386+delay,.827+delay),exit=step(p,1.015+delay,1.54+delay);
@@ -520,7 +569,7 @@
     camera.position.set(0,aim+12*sin(pitch),12*cos(pitch));
     camera.lookAt(0,aim,0);
     // Limit automatic parallax in the boardroom so the company sign stays legible.
-    world.rotation.y=turn+(x*.46+.036*sin(t*.691)+.108*sin(p*PI*2))*(1-.69*exec);
+    world.rotation.y=turn+(x*.46*(1-.6*student)+.036*sin(t*.691)+.108*sin(p*PI*2))*(1-.69*exec);
     const scale=1+.075*seated-.021*exec;
     world.scale.setScalar(scale);
   }
