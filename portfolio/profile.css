@@ -116,7 +116,8 @@ h3{font-size:clamp(25px,2.4vw,44px)}
 .game-tag{position:absolute;inset:0 0 0 52%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:0 6%}
 .game-tag .mono{color:#ff8a8a;font-size:10px}
 .game-tag b{font-size:clamp(13px,1.2vw,18px);line-height:1.35;font-weight:700}
-.game-cta{display:inline-flex;align-items:center;gap:9px;margin-top:6px;padding:9px 18px;border-radius:40px;background:#e0141e;color:#fff;font-weight:700;font-size:14px;line-height:1.2;box-shadow:0 6px 18px #e0141e66;transition:transform .25s,background .25s}
+.game-tag b span{display:block;white-space:nowrap}
+.game-cta{display:inline-flex;white-space:nowrap;align-items:center;gap:9px;margin-top:6px;padding:9px 18px;border-radius:40px;background:#e0141e;color:#fff;font-weight:700;font-size:14px;line-height:1.2;box-shadow:0 6px 18px #e0141e66;transition:transform .25s,background .25s}
 .game-card:hover .game-cta{transform:translateY(-2px);background:#ff2b36}
 @media(max-width:760px){.game-tag{gap:4px}.game-tag b{font-size:12px}.game-cta{padding:7px 14px;font-size:13px;margin-top:2px}}
 .event-photos{display:grid;grid-template-columns:1.5fr 1.3fr 1.6fr;grid-template-rows:1fr 1.4fr;gap:clamp(5px,.7vw,12px);aspect-ratio:11/6;width:100%}
