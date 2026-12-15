@@ -112,6 +112,18 @@
   };
   viewer.onclose=()=>{if(!viewer.open)video.pause()};
 
+  const lessonVideo=$('.lesson-video');
+  if(lessonVideo&&'IntersectionObserver' in window){
+    let visible=false;
+    const send=func=>lessonVideo.contentWindow?.postMessage(JSON.stringify({event:'command',func,args:[]}),'*');
+    const sync=()=>{
+      if(visible&&!root.classList.contains('motion-off'))send('playVideo');
+      else if(!visible)send('pauseVideo');
+    };
+    lessonVideo.addEventListener('load',()=>{[300,1000,2500].forEach(t=>setTimeout(sync,t))});
+    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:.6}).observe(lessonVideo);
+  }
+
   all('.preview').forEach(box=>{
     box.onpointermove=e=>{
       if(e.pointerType!=='mouse'||root.classList.contains('motion-off'))return;
